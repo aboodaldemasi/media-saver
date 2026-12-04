@@ -246,8 +246,11 @@ class DownloadProvider extends ChangeNotifier {
 
           final refreshed = await _refreshTaskStreams(task);
           if (!refreshed) rethrow;
-          // Keep partially downloaded bytes on disk: the refreshed URL serves
-          // the same content, so the downloader can resume where it stopped.
+          // A 403 means the CDN rejected this URL. Drop any partial bytes and
+          // restart on the freshly issued URL with a single bounded range
+          // (bytes=0-(total-1)), which YouTube serves reliably. Keep progress
+          // reporting honest.
+          await _clearPartials(workDir, mediaPath);
           _notifyProgress(task);
         }
       }
@@ -365,6 +368,23 @@ class DownloadProvider extends ChangeNotifier {
       if (test(option)) return option;
     }
     return null;
+  }
+
+  Future<void> _clearPartials(Directory workDir, String mediaPath) async {
+    try {
+      await ChunkDownloaderService.clean(mediaPath);
+      for (final name in [
+        'video.tmp',
+        'audio.tmp',
+        'video.tmp.parts',
+        'audio.tmp.parts',
+      ]) {
+        final file = File('${workDir.path}/$name');
+        if (await file.exists()) await file.delete();
+        final dir = Directory('${workDir.path}/$name');
+        if (await dir.exists()) await dir.delete(recursive: true);
+      }
+    } catch (_) {}
   }
 
   Future<void> _runDirectTask(
