@@ -1,0 +1,47 @@
+name: multi_downloader
+description: "Ezoo-style multi connection media downloader for Android and iOS."
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.5+1
+  dio: ^5.11.1
+  path_provider: ^2.1.6
+  permission_handler: 11.3.1
+  youtube_explode_dart: ^3.1.0
+  flutter_local_notifications: ^18.0.1
+  ffmpeg_kit_flutter_new: ^4.6.8
+  flutter_inappwebview: ^6.1.5
+  receive_sharing_intent: ^1.8.0
+  url_launcher: ^6.2.5
+  shared_preferences: ^2.5.3
+  open_filex: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  config:
+    enable-swift-package-manager: true
+
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo.ttf
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit.ttf
